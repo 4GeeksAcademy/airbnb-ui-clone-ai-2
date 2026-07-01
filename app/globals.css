@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+	--color-brand: #f43f5e;
+}
+
+.no-scrollbar {
+	scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
