@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { StarRating } from "@/components/StarRating";
+import { Badge } from "@/components/ui/Badge";
+import { Price } from "@/components/ui/Price";
 import { Listing } from "@/types";
 
 interface ListingCardProps {
@@ -37,9 +39,12 @@ export const ListingCard = ({ listing, eagerImage = false }: ListingCardProps) =
             }}
             className="absolute right-2 top-2 rounded-full bg-white/85 px-2 py-1 text-sm shadow-sm sm:right-3 sm:top-3"
           >
-            <span className={liked ? "text-rose-500" : "text-zinc-500"} aria-hidden="true">
-              Fav
-            </span>
+            <Badge
+              label="Fav"
+              tone={liked ? "brand" : "neutral"}
+              size="sm"
+              className="border-0"
+            />
           </button>
         </div>
       </Link>
@@ -54,9 +59,7 @@ export const ListingCard = ({ listing, eagerImage = false }: ListingCardProps) =
         </div>
 
         <p className="text-sm text-zinc-600">{listing.category}</p>
-        <p className="text-sm text-zinc-900">
-          <span className="font-semibold">${listing.pricePerNight}</span> night
-        </p>
+        <Price amount={listing.pricePerNight} period="night" compact />
       </div>
     </article>
   );

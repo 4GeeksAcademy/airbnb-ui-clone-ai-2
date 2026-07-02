@@ -1,3 +1,5 @@
+import { FilterChip } from "@/components/ui/FilterChip";
+
 interface CategoryFilterProps {
   categories: string[];
   activeCategory: string;
@@ -26,19 +28,13 @@ export const CategoryFilter = ({
         const icon = categoryIcons[category] ?? "HME";
 
         return (
-          <button
+          <FilterChip
             key={category}
-            type="button"
+            label={category}
+            icon={icon}
+            active={isActive}
             onClick={() => onCategoryChange(category)}
-            className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-              isActive
-                ? "border-zinc-900 bg-zinc-900 text-white"
-                : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300"
-            }`}
-          >
-            <span aria-hidden="true">{icon}</span>
-            <span>{category}</span>
-          </button>
+          />
         );
       })}
     </div>

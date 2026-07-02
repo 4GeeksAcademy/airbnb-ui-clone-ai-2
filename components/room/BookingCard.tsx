@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Price } from "@/components/ui/Price";
 
 interface BookingCardProps {
   pricePerNight: number;
@@ -17,8 +18,7 @@ export const BookingCard = ({ pricePerNight, maxGuests }: BookingCardProps) => {
   return (
     <aside className="space-y-4 rounded-2xl border border-zinc-200 p-4 shadow-sm sm:p-5 lg:sticky lg:top-24">
       <div className="flex items-end gap-2">
-        <p className="text-2xl font-semibold text-zinc-900">${pricePerNight}</p>
-        <p className="pb-1 text-sm text-zinc-600">night</p>
+        <Price amount={pricePerNight} period="night" className="text-2xl" />
       </div>
 
       <div className="space-y-3">

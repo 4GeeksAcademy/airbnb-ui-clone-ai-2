@@ -5,6 +5,7 @@ import { BookingCard } from "@/components/room/BookingCard";
 import { HostInfo } from "@/components/room/HostInfo";
 import { PhotoGallery } from "@/components/room/PhotoGallery";
 import { RoomHeader } from "@/components/room/RoomHeader";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import { getListingById } from "@/lib/listings";
 
 interface RoomPageProps {
@@ -36,7 +37,7 @@ const RoomPage = async ({ params }: RoomPageProps) => {
         <div className="space-y-6">
           <HostInfo host={listing.host} room={listing.room} />
           <section className="rounded-2xl border border-zinc-200 p-5">
-            <h2 className="text-lg font-semibold text-zinc-900">About this place</h2>
+            <SectionTitle title="About this place" as="h2" className="!block" />
             <p className="mt-2 text-sm leading-6 text-zinc-700">{listing.description}</p>
           </section>
           <AmenityList amenities={listing.amenities} />

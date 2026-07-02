@@ -5,6 +5,7 @@ import { MapPlaceholder } from "@/components/catalog/MapPlaceholder";
 import { SortControl } from "@/components/catalog/SortControl";
 import { ListingGrid } from "@/components/listings/ListingGrid";
 import { Spinner } from "@/components/Spinner";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import { getAllListings, sortListings, SortOrder } from "@/lib/listings";
 
 interface CatalogViewProps {
@@ -54,10 +55,7 @@ export const CatalogView = ({ location, checkIn, checkOut, guests }: CatalogView
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
       <section className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">Catalog</h1>
-          <p className="text-sm text-zinc-600">{searchSummary}</p>
-        </div>
+        <SectionTitle as="h1" title="Catalog" subtitle={searchSummary} className="!block" />
         <SortControl value={sortOrder} onChange={setSortOrder} />
       </section>
 
