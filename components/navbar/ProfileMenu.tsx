@@ -1,11 +1,16 @@
 "use client";
 
-import { KeyboardEvent as ReactKeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import { KeyboardEvent as ReactKeyboardEvent, ReactNode, useEffect, useId, useRef, useState } from "react";
 
 const topItems = ["Sign Up", "Log In"];
 const bottomItems = ["Help Center", "Trips", "Wishlists", "Become a Host", "Account Settings"];
 
-export const ProfileMenu = () => {
+interface ProfileMenuProps {
+  icon?: ReactNode;
+  compact?: boolean;
+}
+
+export const ProfileMenu = ({ icon, compact = false }: ProfileMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -117,16 +122,18 @@ export const ProfileMenu = () => {
         aria-haspopup="menu"
         aria-label="Open profile menu"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 bg-white px-3 py-2 text-sm font-medium text-zinc-700 shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 bg-white px-3 py-2 text-sm font-medium text-zinc-700 shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 ${
+          compact ? "h-10 w-10 justify-center border-0 bg-zinc-100 px-0 py-0" : ""
+        }`}
       >
-        <span className="text-base" aria-hidden="true">
-          |||
-        </span>
+        <span className="text-base" aria-hidden="true">{icon ?? "|||"}</span>
         <span className="sr-only">Menu</span>
-        <span className="text-xs text-zinc-600 sm:hidden">Profile</span>
-        <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-zinc-200 text-xs font-semibold text-zinc-700">
-          U
-        </span>
+        {!compact ? <span className="text-xs text-zinc-600 sm:hidden">Profile</span> : null}
+        {!compact ? (
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-zinc-200 text-xs font-semibold text-zinc-700">
+            U
+          </span>
+        ) : null}
       </button>
 
       <div

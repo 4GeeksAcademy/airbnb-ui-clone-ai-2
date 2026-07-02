@@ -107,7 +107,7 @@ export const SearchBar = () => {
       onSubmit={submitSearch}
       role="search"
       aria-label="Stay search form"
-      className="relative flex w-full flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm md:flex-row md:items-center md:gap-1 md:rounded-full"
+      className="relative flex w-full flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm md:flex-row md:items-center md:gap-2 md:rounded-full md:px-4 md:py-2"
     >
       <DestinationInput
         value={destination}
@@ -118,7 +118,7 @@ export const SearchBar = () => {
         }}
       />
 
-      <div className="hidden h-8 w-px bg-zinc-200 md:block" />
+      <div className="hidden h-9 w-px bg-zinc-200 md:block" />
 
       <DatePicker
         isOpen={dateOpen}
@@ -133,7 +133,7 @@ export const SearchBar = () => {
         onCheckOutChange={setCheckOut}
       />
 
-      <div className="hidden h-8 w-px bg-zinc-200 md:block" />
+      <div className="hidden h-9 w-px bg-zinc-200 md:block" />
 
       <GuestSelector
         isOpen={guestOpen}

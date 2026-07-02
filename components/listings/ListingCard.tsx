@@ -8,6 +8,18 @@ import { Badge } from "@/components/ui/Badge";
 import { Price } from "@/components/ui/Price";
 import { Listing } from "@/types";
 
+const HeartIcon = ({ filled = false }: { filled?: boolean }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill={filled ? "currentColor" : "none"}
+    stroke="currentColor"
+    strokeWidth="2"
+    className="h-4.5 w-4.5"
+  >
+    <path d="M12 21s-7-4.3-9.4-8c-1.5-2.3-.8-5.7 1.5-7.3 2.1-1.4 4.9-1 6.8 1l1.1 1.1 1.1-1.1c1.9-2 4.8-2.4 6.8-1 2.3 1.6 3 5 1.5 7.3C19 16.7 12 21 12 21Z" />
+  </svg>
+);
+
 interface ListingCardProps {
   listing: Listing;
   eagerImage?: boolean;
@@ -30,6 +42,12 @@ export const ListingCard = ({ listing, eagerImage = false }: ListingCardProps) =
             priority={eagerImage}
             className="h-56 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-64"
           />
+          <Badge
+            label="Guest favorite"
+            size="sm"
+            className="absolute left-3 top-3 border-white/90 bg-white/90 text-zinc-700"
+          />
+
           <button
             type="button"
             aria-label={liked ? "Remove from favorites" : "Add to favorites"}
@@ -37,29 +55,28 @@ export const ListingCard = ({ listing, eagerImage = false }: ListingCardProps) =
               event.preventDefault();
               setLiked((prev) => !prev);
             }}
-            className="absolute right-2 top-2 rounded-full bg-white/85 px-2 py-1 text-sm shadow-sm sm:right-3 sm:top-3"
+            className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/25 text-white shadow-sm transition hover:bg-black/35"
           >
-            <Badge
-              label="Fav"
-              tone={liked ? "brand" : "neutral"}
-              size="sm"
-              className="border-0"
-            />
+            <span aria-hidden="true">
+              <HeartIcon filled={liked} />
+            </span>
           </button>
         </div>
       </Link>
 
-      <div className="space-y-1 px-0.5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h3 className="line-clamp-1 text-base font-semibold text-zinc-900">{listing.title}</h3>
-            <p className="text-sm text-zinc-500">{listing.location}</p>
-          </div>
-          <StarRating value={listing.rating} compact />
+      <div className="space-y-1.5 px-0.5">
+        <div className="min-w-0">
+          <h3 className="line-clamp-1 text-base font-semibold text-zinc-900">{listing.title}</h3>
+          <p className="text-sm text-zinc-500">{listing.location}</p>
         </div>
 
-        <p className="text-sm text-zinc-600">{listing.category}</p>
-        <Price amount={listing.pricePerNight} period="night" compact />
+        <p className="text-[0.94rem] text-zinc-600">{listing.category}</p>
+        <div className="flex items-center gap-2 text-sm text-zinc-600">
+          <Price amount={listing.pricePerNight * 2} compact className="text-zinc-600" />
+          <span>for 2 nights</span>
+          <span>·</span>
+          <StarRating value={listing.rating} compact />
+        </div>
       </div>
     </article>
   );

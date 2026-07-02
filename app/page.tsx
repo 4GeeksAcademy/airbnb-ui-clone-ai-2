@@ -2,14 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CategoryFilter } from "@/components/listings/CategoryFilter";
-import { ListingGrid } from "@/components/listings/ListingGrid";
+import { ListingRail } from "@/components/listings/ListingRail";
 import { Spinner } from "@/components/Spinner";
-import { SearchInput } from "@/components/ui/SearchInput";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import { getAllListings, getCategories } from "@/lib/listings";
 
 const HomePage = () => {
-  const [query, setQuery] = useState("");
+  const query = "";
   const [activeCategory, setActiveCategory] = useState("All");
   const [isLoading, setIsLoading] = useState(true);
 
@@ -33,34 +31,47 @@ const HomePage = () => {
     });
   }, [activeCategory, listings, query]);
 
+  const popularHomes = useMemo(() => {
+    return [...filteredListings]
+      .sort((a, b) => b.reviewCount - a.reviewCount)
+      .slice(0, 7);
+  }, [filteredListings]);
+
+  const curatedHotels = useMemo(() => {
+    const popularIds = new Set(popularHomes.map((listing) => listing.id));
+
+    const nonPopular = filteredListings.filter((listing) => !popularIds.has(listing.id));
+
+    if (nonPopular.length >= 4) {
+      return nonPopular.slice(0, 7);
+    }
+
+    return [...filteredListings]
+      .sort((a, b) => b.pricePerNight - a.pricePerNight)
+      .slice(0, 7);
+  }, [filteredListings, popularHomes]);
+
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-      <section className="rounded-3xl border border-zinc-200 bg-white p-4 sm:p-6">
-        <SectionTitle
-          as="h1"
-          title="Find your next stay"
-          subtitle="Search homes by location and browse curated categories."
-          className="!block"
-        />
-
-        <SearchInput
-          id="home-search"
-          label="Search places"
-          value={query}
-          onChange={setQuery}
-          type="search"
-          placeholder="Try Austin, cabins, or beach"
-          className="mt-4 rounded-2xl border-zinc-300 bg-white px-4 py-3"
-        />
-      </section>
-
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 py-6 sm:px-6 md:pt-10 lg:px-8">
       <CategoryFilter
         categories={categories}
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
+        className="md:hidden"
       />
 
-      {isLoading ? <Spinner /> : <ListingGrid listings={filteredListings} />}
+      {isLoading ? (
+        <Spinner />
+      ) : (
+        <>
+          <ListingRail title="Popular homes in Orlando" listings={popularHomes} />
+          <ListingRail
+            title="Great hotels for your next trip"
+            subtitle="Plus, get Airbnb credit when you stay at a featured hotel."
+            listings={curatedHotels}
+          />
+        </>
+      )}
     </main>
   );
 };

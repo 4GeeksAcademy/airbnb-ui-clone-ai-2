@@ -46,7 +46,7 @@ export const DatePicker = ({
         onClick={onToggle}
         className="flex w-full flex-col rounded-xl border border-zinc-200 px-3 py-2.5 text-left transition hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 md:min-w-44 md:rounded-full md:border-transparent md:px-4 md:py-2"
       >
-        <span className="text-xs font-semibold text-zinc-900">Dates</span>
+        <span className="text-xs font-semibold text-zinc-900">When</span>
         <span className="mt-1 text-sm text-zinc-600">{summary}</span>
       </button>
 

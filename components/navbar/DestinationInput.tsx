@@ -10,12 +10,12 @@ export const DestinationInput = ({ value, onChange, onFocus }: DestinationInputP
   return (
     <SearchInput
       id="destination-input"
-      label="Destination"
+      label="Where"
       value={value}
       onFocus={onFocus}
       onChange={onChange}
       placeholder="Search destinations"
-      className="md:rounded-full md:border-transparent md:px-4 md:py-2"
+      className="md:min-w-60 md:rounded-full md:border-transparent md:px-4 md:py-2"
     />
   );
 };
